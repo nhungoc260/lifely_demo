@@ -4,7 +4,7 @@ export interface Faq {
   keywords: string[];
 }
 
-/** Trả lời theo kịch bản (rule-based), không dùng AI và không đưa ra tư vấn y tế. */
+/** Trả lời soạn sẵn (rule-based), không đưa ra tư vấn y tế. Cũng là phương án dự phòng khi trợ lý AI (Groq) không khả dụng. */
 export const FAQS: Faq[] = [
   { q: "Tôi cần máu gấp, phải làm gì?", a: "Nếu bệnh nhân đang nguy kịch, hãy gọi cấp cứu 115 hoặc liên hệ bệnh viện ngay. Song song, bạn bấm \"TÔI CẦN MÁU\" để tạo yêu cầu; sau khi được xác minh, LIFELY sẽ liên hệ người hiến máu ở gần. Cần hỗ trợ tạo yêu cầu, bạn có thể gọi nhân viên.", keywords: ["cần máu", "gấp", "khẩn", "nguy kịch", "bệnh nhân", "tạo yêu cầu", "need blood", "urgent"] },
   { q: "Tôi muốn hiến máu, bắt đầu từ đâu?", a: "Đăng ký tài khoản Người hiến máu, hoàn tất 6 bước hồ sơ (nhóm máu, khu vực, lần hiến gần nhất), rồi bật \"Sẵn sàng hiến máu\". LIFELY chỉ thông báo khi có yêu cầu đã xác minh phù hợp với bạn.", keywords: ["hiến máu", "đăng ký", "donor", "bắt đầu", "tham gia", "donate"] },

@@ -1,11 +1,12 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronDown, LifeBuoy, Mail, PhoneCall, Search, X } from "lucide-react";
+import { Bot, ChevronDown, LifeBuoy, Mail, PhoneCall, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { ChatPanel } from "@/components/support/chat-panel";
 import { FAQS, searchFaq } from "@/components/support/faq-data";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,7 @@ export function HelpWidget() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [tab, setTab] = useState<"ai" | "contact">("ai");
   const inApp = APP_PREFIXES.some((p) => pathname.startsWith(p));
   // Trên điện thoại, trong ứng dụng: nút nổi được ẩn đi, mở từ mục "Trợ giúp" ở Hồ sơ.
   useEffect(() => {
@@ -45,16 +47,26 @@ export function HelpWidget() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/30 sm:bg-transparent" />
-        <Dialog.Content className="fixed inset-x-3 bottom-3 z-50 flex max-h-[85dvh] flex-col rounded-2xl border border-border bg-card shadow-2xl focus:outline-none sm:inset-x-auto sm:bottom-6 sm:right-4 sm:w-[28rem]">
+        <Dialog.Content className={cn("fixed inset-x-3 bottom-3 z-50 flex max-h-[85dvh] flex-col rounded-2xl border border-border bg-card shadow-2xl focus:outline-none sm:inset-x-auto sm:bottom-6 sm:right-4 sm:w-[28rem]", tab === "ai" && "h-[min(38rem,85dvh)]")}>
           <div className="flex items-start justify-between gap-3 border-b border-border p-5">
             <div>
               <Dialog.Title className="text-lg font-semibold tracking-tight">Chúng tôi có thể giúp gì cho bạn?</Dialog.Title>
-              <Dialog.Description className="mt-1 text-sm text-muted-foreground">Trò chuyện với đội ngũ của chúng tôi, hoặc xem nhanh câu trả lời bên dưới.</Dialog.Description>
+              <Dialog.Description className="mt-1 text-sm text-muted-foreground">Hỏi trợ lý AI cách dùng LIFELY, hoặc liên hệ trực tiếp nhân viên.</Dialog.Description>
             </div>
             <Dialog.Close className="rounded-lg p-1 text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Đóng"><X className="size-4" /></Dialog.Close>
           </div>
 
-          <div className="overflow-y-auto p-5">
+          <div role="tablist" aria-label="Kênh hỗ trợ" className="grid grid-cols-2 gap-1 border-b border-border p-2">
+            {([["ai", "Trợ lý AI", Bot], ["contact", "Nhân viên & FAQ", PhoneCall]] as const).map(([id, label, Icon]) => (
+              <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn("flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", tab === id ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:bg-muted")}>
+                <Icon className="size-4" aria-hidden /> {label}
+              </button>
+            ))}
+          </div>
+
+          {tab === "ai" && <ChatPanel />}
+
+          {tab === "contact" && <div className="overflow-y-auto p-5" role="tabpanel">
             <div className="rounded-2xl bg-secondary p-4">
               <p className="text-xs font-medium uppercase tracking-wide text-secondary-foreground/70">Liên hệ nhân viên</p>
               <div className="mt-3 grid grid-cols-2 gap-3">
@@ -95,7 +107,7 @@ export function HelpWidget() {
               </ul>
             </div>
             <p className="mt-5 text-[11px] leading-relaxed text-muted-foreground">Các câu trả lời được soạn sẵn và chỉ mang tính hướng dẫn chung. LIFELY không đưa ra chẩn đoán, điều trị, quyết định truyền máu hay quyết định cuối cùng về điều kiện hiến máu.</p>
-          </div>
+          </div>}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
