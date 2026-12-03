@@ -23,7 +23,7 @@ export function HelpWidget() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [tab, setTab] = useState<"ai" | "contact">("ai");
   const inApp = APP_PREFIXES.some((p) => pathname.startsWith(p));
-  // Chế độ app (PWA / ?app=1): nút nổi hiện dạng tròn nhỏ, nằm góc trái phía trên thanh tab dưới (góc phải dành cho nút nổi của từng trang).
+  // Chế độ app (PWA / ?app=1): nút nổi hiện dạng tròn nhỏ, nằm góc phải phía trên thanh tab dưới (nút nổi "Yêu cầu mới" của danh sách yêu cầu được đặt cao hơn để không đè).
   const appMode = useAppMode() && inApp;
   // Trên điện thoại, trong ứng dụng: nút nổi được ẩn đi, mở từ mục "Trợ giúp" ở Hồ sơ.
   useEffect(() => {
@@ -39,7 +39,7 @@ export function HelpWidget() {
       <Dialog.Trigger asChild>
         <button
           data-print-hide
-          style={appMode ? { left: "max(1rem, calc(50% - 15rem))", bottom: "calc(58px + env(safe-area-inset-bottom) + 0.75rem)" } : undefined}
+          style={appMode ? { right: "max(1rem, calc(50% - 15rem))", bottom: "calc(58px + env(safe-area-inset-bottom) + 0.75rem)" } : undefined}
           className={cn(
             "fixed z-40 flex items-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             appMode ? "size-11 justify-center" : cn("right-4 px-4 py-3", inApp ? "max-lg:hidden bottom-6" : "bottom-5"),

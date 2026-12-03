@@ -71,7 +71,7 @@ export function RequestsListView({ basePath }: { basePath: "/requester" | "/orga
             {q.data && <Pagination page={q.data} onChange={setPage} />}
           </>
         )}
-      {appMode && <Link href={`${basePath}/requests/create`} aria-label="Yêu cầu mới" className="press fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg"><Plus className="size-6" /></Link>}
+      {appMode && <Link href={`${basePath}/requests/create`} aria-label="Yêu cầu mới" className="press fixed bottom-[calc(8.25rem+env(safe-area-inset-bottom))] right-4 z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg"><Plus className="size-6" /></Link>}
     </>
   );
 }
