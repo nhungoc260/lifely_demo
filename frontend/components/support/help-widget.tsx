@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { ChatPanel } from "@/components/support/chat-panel";
 import { FAQS, searchFaq } from "@/components/support/faq-data";
 import { buttonVariants } from "@/components/ui/button";
+import { useAppMode } from "@/hooks/use-app-mode";
 import { Input } from "@/components/ui/input";
 import { STAFF, SUPPORT } from "@/lib/support";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,8 @@ export function HelpWidget() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [tab, setTab] = useState<"ai" | "contact">("ai");
   const inApp = APP_PREFIXES.some((p) => pathname.startsWith(p));
+  // Chế độ app (PWA / ?app=1): nút nổi hiện dạng tròn nhỏ, nằm góc trái phía trên thanh tab dưới (góc phải dành cho nút nổi của từng trang).
+  const appMode = useAppMode() && inApp;
   // Trên điện thoại, trong ứng dụng: nút nổi được ẩn đi, mở từ mục "Trợ giúp" ở Hồ sơ.
   useEffect(() => {
     const openHelp = () => setOpen(true);
@@ -36,13 +39,14 @@ export function HelpWidget() {
       <Dialog.Trigger asChild>
         <button
           data-print-hide
+          style={appMode ? { left: "max(1rem, calc(50% - 15rem))", bottom: "calc(58px + env(safe-area-inset-bottom) + 0.75rem)" } : undefined}
           className={cn(
-            "fixed right-4 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            inApp ? "max-lg:hidden bottom-6" : "bottom-5",
+            "fixed z-40 flex items-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            appMode ? "size-11 justify-center" : cn("right-4 px-4 py-3", inApp ? "max-lg:hidden bottom-6" : "bottom-5"),
           )}
           aria-label="Cần hỗ trợ? Liên hệ nhân viên"
         >
-          <LifeBuoy className="size-4" aria-hidden /> <span className="hidden sm:inline">Cần hỗ trợ?</span>
+          <LifeBuoy className={appMode ? "size-5" : "size-4"} aria-hidden /> {!appMode && <span className="hidden sm:inline">Cần hỗ trợ?</span>}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
