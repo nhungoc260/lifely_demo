@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 
+import { AppModeInit } from "@/components/pwa/app-mode-init";
 import { PwaRegister } from "@/components/pwa/pwa-register";
 import { HelpWidget } from "@/components/support/help-widget";
 import { AppProviders } from "@/providers/app-providers";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <HelpWidget />
           <PwaRegister />
+          <AppModeInit />
         </AppProviders>
       </body>
     </html>
